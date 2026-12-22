@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI.education - Student Learning</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6ff;color:#202447}
+header{background:#25266b;color:white;padding:22px;text-align:center}
+nav{background:#393a91;padding:14px;text-align:center}
+nav a{color:white;margin:10px;text-decoration:none}
+.hero{text-align:center;padding:55px 15px;background:#e5e7ff}
+.hero h1{font-size:36px;color:#25266b}
+section{padding:25px;max-width:1000px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;padding:22px;border-radius:15px;box-shadow:0 3px 12px #ddd}
+button{background:#4546a8;color:white;border:0;padding:12px 18px;border-radius:8px;cursor:pointer}
+input{padding:12px;width:75%;max-width:450px;border:1px solid #aaa;border-radius:8px}
+a{color:#4546a8}
+footer{background:#25266b;color:white;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📚 AI.education</h1>
+<p>Learn Smart • Study Better • Achieve More</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#books">Books</a>
+<a href="#notes">Notes</a>
+<a href="#mcqs">MCQs</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<h1>Welcome to AI.education</h1>
+<p>آپ کی مکمل آن لائن تعلیمی دنیا</p>
+<input id="search" placeholder="Search Books and Notes">
+<button onclick="searchItems()">Search</button>
+</div>
+
+<section id="books">
+<h2>📚 All Books</h2>
+<div class="grid">
+<div class="card"><h3>First Year Books</h3><p>تمام مضامین کی کتابوں کا سیکشن</p></div>
+<div class="card"><h3>Second Year Books</h3><p>تمام مضامین کی کتابوں کا سیکشن</p></div>
+<div class="card"><h3>Federal Board</h3><p>Federal Board Study Material</p></div>
+</div>
+</section>
+
+<section id="notes">
+<h2>📝 Study Notes</h2>
+<div class="grid">
+<div class="card"><h3>Urdu Notes</h3><p>سبق، نظم، غزل اور گرامر</p></div>
+<div class="card"><h3>English Notes</h3><p>Grammar and Literature</p></div>
+<div class="card"><h3>Physics Notes</h3><p>Definitions and Numericals</p></div>
+<div class="card"><h3>Chemistry Notes</h3><p>Important Questions</p></div>
+<div class="card"><h3>Mathematics Notes</h3><p>Formulas and Exercises</p></div>
+<div class="card"><h3>Computer Notes</h3><p>Computer Science</p></div>
+</div>
+</section>
+
+<section id="mcqs">
+<h2>🎯 Online MCQs Test</h2>
+<div class="card">
+<h3 id="question">پاکستان کا دارالحکومت کیا ہے؟</h3>
+<div id="answers">
+<button onclick="check('Islamabad')">اسلام آباد</button>
+<button onclick="check('Lahore')">لاہور</button>
+<button onclick="check('Karachi')">کراچی</button>
+</div>
+<p id="result"></p>
+<button onclick="nextQuestion()">Next Question</button>
+</div>
+</section>
+
+<section>
+<h2>📄 Past Papers</h2>
+<div class="grid">
+<div class="card"><h3>Federal Board Papers</h3><p>Past papers یہاں شامل کریں۔</p></div>
+<div class="card"><h3>Guess Papers</h3><p>Important exam questions</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>📧 Contact Us</h2>
+<div class="card">
+<p>Email: rehmanbilawal04@gmail.com</p>
+<a href="mailto:rehmanbilawal04@gmail.com">Send Email</a>
+<p><a href="https://github.com/rehmanbilawal04-source/AI-education">Our GitHub Repository</a></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 AI.education</p>
+<p>Learn Today, Lead Tomorrow</p>
+</footer>
+
+<script>
+function searchItems(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(q)?'':'none';
+});
+}
+function check(answer){
+document.getElementById('result').innerText=
+answer==='Islamabad'?'Correct Answer! ✓':'Wrong Answer. Try Again!';
+}
+function nextQuestion(){
+document.getElementById('question').innerText='پاکستان کا قومی پھول کیا ہے؟';
+document.getElementById('answers').innerHTML=
+'<button onclick="checkFlower(\'Jasmine\')">چنبیلی</button><button onclick="checkFlower(\'Rose\')">گلاب</button>';
+document.getElementById('result').innerText='';
+}
+function checkFlower(a){
+document.getElementById('result').innerText=
+a==='Jasmine'?'Correct Answer! ✓':'Try Again!';
+}
+</script>
+
+</body>
+</html>
+
