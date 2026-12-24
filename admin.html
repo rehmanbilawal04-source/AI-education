@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Ki Dunya - Admin</title>
+<style>
+body {
+  font-family: Arial;
+  background: #f0f4f8;
+  margin: 0;
+  padding: 30px;
+}
+.container {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #ccc;
+}
+h1 { color: #14532d; }
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border-radius: 7px;
+}
+input { border: 1px solid #aaa; }
+button {
+  background: #15803d;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+#dashboard { display: none; }
+.note {
+  background: #e8f5e9;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 7px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>✦ Education Ki Dunya</h1>
+<h2>Admin Login</h2>
+
+<div id="login">
+<input type="password" id="password"
+placeholder="Enter Admin Password">
+<button onclick="login()">Login</button>
+<p id="error"></p>
+</div>
+
+<div id="dashboard">
+<h2>Welcome Admin! 🎉</h2>
+<h3>Add New Notice</h3>
+<input id="notice" placeholder="Write your notice">
+<button onclick="addNotice()">Add Notice</button>
+<h3>All Notices</h3>
+<div id="notices"></div>
+<button onclick="logout()">Logout</button>
+</div>
+</div>
+
+<script>
+function login() {
+  if(document.getElementById("password").value === "12345") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    showNotices();
+  } else {
+    document.getElementById("error").innerText =
+    "Incorrect Password!";
+  }
+}
+
+function addNotice() {
+  let value = document.getElementById("notice").value.trim();
+  if(!value) return;
+  let notices = JSON.parse(localStorage.getItem("notices") || "[]");
+  notices.push(value);
+  localStorage.setItem("notices", JSON.stringify(notices));
+  document.getElementById("notice").value = "";
+  showNotices();
+}
+
+function showNotices() {
+  let notices = JSON.parse(localStorage.getItem("notices") || "[]");
+  document.getElementById("notices").innerHTML = "";
+  notices.forEach(n => {
+    let div = document.createElement("div");
+    div.className = "note";
+    div.textContent = n;
+    document.getElementById("notices").appendChild(div);
+  });
+}
+
+function logout() {
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("login").style.display = "block";
+}
+</script>
+</body>
+</html>
